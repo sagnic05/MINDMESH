@@ -1,0 +1,10 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { line-height: 1.5; -webkit-font-smoothing: antialiased; }
+img, svg, canvas { display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+button:disabled { cursor: default; opacity: .4; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4, p { overflow-wrap: anywhere; }
+[hidden] { display: none !important; }

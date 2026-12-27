@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="MINDMESH — Connect ideas. Build knowledge. Think visually.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>MINDMESH</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/network.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <noscript><p class="banner">MINDMESH needs JavaScript.</p></noscript>
+  <div id="loading" class="loading" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div id="intro" role="dialog" aria-label="MINDMESH introduction" hidden>
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro-brand">
+      <img src="assets/logo.svg" alt="" width="110" height="110">
+      <p class="wordmark">MINDMESH</p>
+      <p>Connect ideas. Build knowledge. Think visually.</p>
+    </div>
+    <button id="skip-intro" class="btn">Skip intro</button>
+  </div>
+
+  <div id="app">
+    <aside id="sidebar" aria-label="Main navigation">
+      <div class="brand"><img src="assets/logo.svg" alt="" width="36" height="36"><span class="wordmark">MINDMESH</span></div>
+      <nav>
+        <button class="nav-item" data-action="view" data-view="universe" data-icon="universe"><span>Knowledge Universe</span></button>
+        <button class="nav-item" data-action="view" data-view="notes" data-icon="notes"><span>All Notes</span></button>
+        <button class="nav-item" data-action="view" data-view="paths" data-icon="paths"><span>Learning Paths</span></button>
+        <button class="nav-item" data-action="view" data-view="discover" data-icon="discover"><span>Discover</span></button>
+        <button class="nav-item" data-action="view" data-view="analytics" data-icon="analytics"><span>Analytics</span></button>
+        <button class="nav-item" data-action="view" data-view="settings" data-icon="settings"><span>Settings</span></button>
+      </nav>
+      <h2 class="side-title">Collections</h2>
+      <ul id="collections"></ul>
+      <div id="collection-tools" class="row wrap" hidden>
+        <button class="icon-btn" data-action="edit-collection" data-icon="edit" aria-label="Edit collection" data-tip="Edit collection"></button>
+        <button class="icon-btn" data-action="export-collection" data-icon="download" aria-label="Export collection as JSON" data-tip="Export collection"></button>
+        <button class="icon-btn" data-action="delete-collection" data-icon="trash" aria-label="Delete collection" data-tip="Delete collection"></button>
+      </div>
+      <button class="btn sm" data-action="new-collection" data-icon="plus">Create New Collection</button>
+      <p class="save">Storage: <span id="save-status" data-save-status role="status">Saved</span></p>
+    </aside>
+    <div id="scrim" data-action="close-menu"></div>
+
+    <main id="main">
+      <header id="topbar">
+        <button class="icon-btn menu-btn" data-action="menu" data-icon="menu" aria-label="Open navigation"></button>
+        <div class="title"><h1 id="view-title">Knowledge Universe</h1><span id="view-sub"></span></div>
+        <button class="search-trigger" data-action="search" data-icon="search" aria-label="Search"><span>Search your knowledge</span><kbd>Ctrl K</kbd></button>
+        <button class="btn primary" data-action="new-note" data-icon="plus" aria-label="Quick Create"><span>Quick Create</span></button>
+        <button class="btn" id="focus-btn" data-action="focus-toggle" data-icon="focus" aria-pressed="false" aria-label="Focus Mode"><span>Focus Mode</span></button>
+        <button class="icon-btn" id="undo" data-action="undo" data-icon="undo" aria-label="Undo" data-tip="Undo"></button>
+        <button class="icon-btn" id="redo" data-action="redo" data-icon="redo" aria-label="Redo" data-tip="Redo"></button>
+        <button class="icon-btn" data-action="view" data-view="settings" data-icon="settings" aria-label="Settings" data-tip="Settings"></button>
+      </header>
+      <p id="storage-warning" class="banner" role="alert" hidden>Persistent storage is unavailable in this browser session (private mode or blocked storage). Changes will be lost when you close the tab. Export a backup from Settings.</p>
+
+      <section id="universe" aria-label="Knowledge network">
+        <canvas id="network" tabindex="0" role="application" aria-label="Knowledge network. Arrow keys move between nodes, Enter opens details. The All Notes view offers the same content as a list."></canvas>
+        <div id="focus-bar" hidden></div>
+        <div id="link-hint" class="hint-pill" hidden>Choose another node to connect. Esc cancels.</div>
+        <div id="edge-chip" hidden></div>
+        <div id="empty-universe" class="empty" hidden><h3>Your universe is empty</h3><p>Create the first node, or explore the demo.</p>
+          <div class="row center"><button class="btn primary" data-action="new-note">Create note</button><button class="btn" data-action="load-demo">Load Demo Workspace</button></div></div>
+        <div class="view-controls" role="toolbar" aria-label="View controls">
+          <button class="icon-btn" data-action="zoom-in" data-icon="plus" aria-label="Zoom in" data-tip="Zoom in (+)"></button>
+          <button class="icon-btn" data-action="zoom-out" data-icon="minus" aria-label="Zoom out" data-tip="Zoom out (-)"></button>
+          <button class="icon-btn" data-action="fit" data-icon="fit" aria-label="Fit network to screen" data-tip="Fit (0)"></button>
+          <button class="icon-btn" data-action="center" data-icon="target" aria-label="Center selected node" data-tip="Center selected"></button>
+          <button class="icon-btn" data-action="reset-view" data-icon="reset" aria-label="Reset viewport" data-tip="Reset view"></button>
+          <button class="icon-btn" data-action="arrange" data-icon="arrange" aria-label="Arrange automatically" data-tip="Auto arrange"></button>
+          <button class="icon-btn" id="link-mode" data-action="link-mode" data-icon="link" aria-label="Connect selected node" aria-pressed="false" data-tip="Connect selected"></button>
+        </div>
+        <canvas id="minimap" aria-label="Mini-map. Click to move the view." role="img"></canvas>
+      </section>
+
+      <div id="page" hidden></div>
+      <aside id="inspector" aria-label="Note inspector"></aside>
+      <button id="inspector-tab" class="btn sm" data-action="expand" hidden>Show details</button>
+    </main>
+  </div>
+
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <div id="toasts"></div>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/connections.js"></script>
+  <script src="js/nodes.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/collections.js"></script>
+  <script src="js/learning.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/discovery.js"></script>
+  <script src="js/import-export.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/shortcuts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

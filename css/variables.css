@@ -1,0 +1,25 @@
+/* Themes: every colour in the app comes from these properties. */
+:root {
+  --font: "Inter", "Segoe UI Variable", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --radius: 14px;
+  --bg: #060b1a; --bg-2: #0a1330; --panel: rgba(16, 27, 58, .78); --solid: #0e1836; --node: #0d1735;
+  --line: rgba(130, 170, 255, .17); --grid: rgba(110, 150, 255, .055); --edge: rgba(120, 160, 255, .3);
+  --text: #e8efff; --muted: #99a8cc; --blue: #3f7bff; --cyan: #4fd8ff; --violet: #8b7cff;
+  --danger: #ff8198; --on-accent: #04102b; --glow: rgba(63, 123, 255, .22);
+  --mark: rgba(79, 216, 255, .28); color-scheme: dark;
+}
+[data-theme="electric"] {
+  --bg: #03102b; --bg-2: #062055; --panel: rgba(8, 40, 94, .8); --solid: #082252; --node: #07204b;
+  --line: rgba(100, 190, 255, .25); --edge: rgba(90, 185, 255, .4); --muted: #a5c3ea; --blue: #2f8fff; --cyan: #5cf0ff; --glow: rgba(47, 143, 255, .32);
+}
+[data-theme="violet"] {
+  --bg: #100a23; --bg-2: #1f1246; --panel: rgba(36, 22, 74, .8); --solid: #20143f; --node: #1d1239;
+  --line: rgba(180, 150, 255, .2); --grid: rgba(170, 130, 255, .06); --edge: rgba(170, 140, 255, .34); --muted: #b4a8d6;
+  --blue: #8b6bff; --cyan: #c9a2ff; --violet: #ff8ad8; --glow: rgba(139, 107, 255, .27);
+}
+[data-theme="light"] {
+  --bg: #eef2fb; --bg-2: #dfe8fb; --panel: rgba(255, 255, 255, .86); --solid: #ffffff; --node: #ffffff;
+  --line: rgba(40, 70, 140, .16); --grid: rgba(40, 80, 170, .07); --edge: rgba(50, 90, 180, .34);
+  --text: #101a36; --muted: #4b5878; --blue: #2456d6; --cyan: #0a6e93; --violet: #5b45c9;
+  --danger: #b4233f; --on-accent: #ffffff; --glow: rgba(36, 86, 214, .13); --mark: rgba(36, 86, 214, .2); color-scheme: light;
+}
